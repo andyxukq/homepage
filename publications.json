@@ -1,5 +1,19 @@
 [
 	{
+		"venue": "NSDI '27",
+		"venueFull": "USENIX Symposium on Networked Systems Design and Implementation",
+		"title": "SAGE: Job Scheduling for Network Isolation in Multi-Tenant GPU Clusters",
+		"authors": "Xinyu Yang, Kaiqiang Xu, Kai Chen",
+		"pdf": "#"
+	},
+	{
+		"venue": "NSDI '27",
+		"venueFull": "USENIX Symposium on Networked Systems Design and Implementation",
+		"title": "xLoRA: Enabling Low-Latency Serverless Multi-LoRA Serving",
+		"authors": "Yifan Sui, Hanfei Yu, Kaiqiang Xu, Yitao Hu, Chen Chen, Jianxun Li, Hao Wang",
+		"pdf": "#"
+	},
+	{
 		"venue": "SoCC '26",
 		"venueFull": "ACM Symposium on Cloud Computing",
 		"title": "FCP: Fast User-space RDMA Control Plane Setup for Elastic Computing",
