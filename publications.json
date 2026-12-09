@@ -11,7 +11,8 @@
 		"venueFull": "USENIX Symposium on Networked Systems Design and Implementation",
 		"title": "xLoRA: Enabling Low-Latency Serverless Multi-LoRA Serving",
 		"authors": "Yifan Sui, Hanfei Yu, Kaiqiang Xu, Yitao Hu, Chen Chen, Jianxun Li, Hao Wang",
-		"pdf": "#"
+		"pdf": "#",
+		"unlinkedAuthors": ["Hao Wang"]
 	},
 	{
 		"venue": "SoCC '26",

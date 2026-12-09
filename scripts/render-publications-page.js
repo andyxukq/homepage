@@ -57,6 +57,8 @@ async function renderPublicationsPage() {
 			const authors = document.createElement('div');
 			authors.className = 'authors';
 			authors.textContent = pub.authors;
+			// Names listed in "unlinkedAuthors" are different people who share a name in authorLinks
+			if (pub.unlinkedAuthors) authors.dataset.unlinked = pub.unlinkedAuthors.join('|');
 			entry.appendChild(authors);
 
 
@@ -80,7 +82,9 @@ function processAuthorLinks() {
 		const selfRegex = new RegExp(`\\b${selfName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g');
 		content = content.replace(selfRegex, `<span class="author-self">${selfName}</span>`);
 		// Links for other authors
+		const unlinked = (element.dataset.unlinked || '').split('|');
 		Object.entries(authorLinks).forEach(([name, url]) => {
+			if (unlinked.includes(name)) return;
 			const regex = new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g');
 			content = content.replace(regex, `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`);
 		});
