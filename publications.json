@@ -12,7 +12,7 @@
 		"title": "xLoRA: Enabling Low-Latency Serverless Multi-LoRA Serving",
 		"authors": "Yifan Sui, Hanfei Yu, Kaiqiang Xu, Yitao Hu, Chen Chen, Jianxun Li, Hao Wang",
 		"pdf": "#",
-		"unlinkedAuthors": ["Hao Wang"]
+		"authorLinks": {"Hao Wang": "https://intellisys.haow.us/haowang/"}
 	},
 	{
 		"venue": "SoCC '26",

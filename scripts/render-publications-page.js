@@ -16,7 +16,8 @@ const authorLinks = {
 	'Hao Wang': 'https://whwh1996.github.io/',
 	'Wenxue Li': 'https://leewxgit.github.io/index.html',
 	'Xinyang Huang': 'https://huangxy-minel.github.io/',
-	'Xinyu Yang': 'https://xinyu-yang.github.io/'
+	'Xinyu Yang': 'https://xinyu-yang.github.io/',
+	'Yifan Sui': 'https://wisley1998.github.io/'
 };
 
 async function renderPublicationsPage() {
@@ -60,6 +61,8 @@ async function renderPublicationsPage() {
 			authors.textContent = pub.authors;
 			// Names listed in "unlinkedAuthors" are different people who share a name in authorLinks
 			if (pub.unlinkedAuthors) authors.dataset.unlinked = pub.unlinkedAuthors.join('|');
+			// "authorLinks" on an entry overrides the shared table for that paper only (same name, different person)
+			if (pub.authorLinks) authors.dataset.links = JSON.stringify(pub.authorLinks);
 			entry.appendChild(authors);
 
 
@@ -84,7 +87,8 @@ function processAuthorLinks() {
 		content = content.replace(selfRegex, `<span class="author-self">${selfName}</span>`);
 		// Links for other authors
 		const unlinked = (element.dataset.unlinked || '').split('|');
-		Object.entries(authorLinks).forEach(([name, url]) => {
+		const overrides = element.dataset.links ? JSON.parse(element.dataset.links) : {};
+		Object.entries({ ...authorLinks, ...overrides }).forEach(([name, url]) => {
 			if (unlinked.includes(name)) return;
 			const regex = new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g');
 			content = content.replace(regex, `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`);
