@@ -11,8 +11,6 @@ const authorLinks = {
 	'Yilun Jin': 'https://kl4805.github.io/',
 	'Han Tian': 'https://tianhan4.github.io/',
 	'Fan Lai': 'https://www.fanlai.me/',
-	'Xinchen Wan': 'https://xcwanandy.github.io/',
-	'Xudong Liao': 'https://xudongliao.github.io/',
 	'Hao Wang': 'https://whwh1996.github.io/',
 	'Wenxue Li': 'https://leewxgit.github.io/index.html',
 	'Xinyang Huang': 'https://huangxy-minel.github.io/',
