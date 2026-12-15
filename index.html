@@ -5,41 +5,35 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="description" content="Kaiqiang (Andy) Xu, PhD in Computer Science, his research focuses on designing efficient and accessible systems for machine learning, with publications in top-tier conferences. Previously, as COO of Vincross Robotics (2016-2020), he led the development of a world-renowned all-terrain robot, gaining recognition from outlets like the Wall Street Journal.">
 	<link rel="icon" type="image/png" href="images/favicon.png">
-	<meta name="theme-color" content="#faf9f5" />
+	<meta name="theme-color" content="#ffffff" />
 	<title>Kaiqiang Xu</title>
 
 	<link href="assets/minireset.css" rel="stylesheet">
 	<link href="assets/base.css" rel="stylesheet">
-	<link href="assets/content.css" rel="stylesheet">
+	<link href="assets/content.css?v=20261214o" rel="stylesheet">
 	
 	<script src="scripts/grid-components.js"></script>
-	<script src="scripts/render-publications.js?v=20261028"></script>
+	<script src="scripts/render-publications.js?v=20261214"></script>
 	<script src="scripts/topology-animation.js"></script>
 	<script src="scripts/language-redirect.js"></script>
 	<script src="scripts/style-links.js"></script>
+	<script src="scripts/collapsible.js" defer></script>
 	<script src="scripts/wechat-slide.js"></script>
 </head>
 <body>
 	<div class="container">
-		<section class="hero">
-			<h1>Kaiqiang Xu</h1>
-			<div class="title">PhD in Computer Science</div>
-		</section>
-
-		<section id="backstory">
+		<section class="hero hero-home">
 			<grid-wrapper>
 				<grid-cell>
-					<div class="backstory-photo">
-						<img src="images/photo-2024.jpg" alt="Kaiqiang (Andy) Xu" />
-					</div>
-				</grid-cell>
-				<grid-cell>
-					<div class="backstory-text">
-						<p>
-							Write when drunk. <br>
-							Edit when sober. <br>
-							Marketing is the hangover.
-						</p>
+					<div class="hero-box">
+						<div class="hero-photo">
+							<img src="images/photo-2024.jpg" alt="Kaiqiang (Andy) Xu" />
+						</div>
+						<div class="hero-text">
+							<h1>Kaiqiang Xu</h1>
+							<div class="hero-lines">PhD in Computer Science · Seattle, WA</div>
+							<div class="hero-contact"><a href="mailto:kqxu@acm.org">kqxu@acm.org</a></div>
+						</div>
 					</div>
 				</grid-cell>
 			</grid-wrapper>
@@ -48,27 +42,63 @@
 		<section id="research">
 			<grid-wrapper>
 				<grid-cell>
-					<div class="researcher-bio">
-						<h2>Research</h2>
-						<p>
-							My research focuses on the systems foundations of efficient, accessible, and sustainable AI. My work spans GPU communication, distributed computing, novel system abstractions, and cluster architecture. I led the design and operation of AI computing infrastructure supporting research across disciplines.
-						</p>
-						<p>
-							My work has appeared at NSDI, OSDI, ASPLOS, SIGMOD, SIGCOMM, and ICLR. I received the HKUST Top Engineering Scholars Award (donated by Jensen Huang) and the HKUST CSE Best PhD Dissertation Award. I served on the ACM SIGCOMM 2026 program committee and as a reviewer for IEEE Transactions on Networking. I received my Ph.D. from HKUST and my bachelor’s from Renmin University of China, both in Computer Science.
-						</p>
-					</div>
-				</grid-cell>
-				<grid-cell>
-					<div class="publications">
-						<h2>Recent Publications</h2>
-						<div class="publication-list">
-							<!-- Publications will be loaded from publications.json via JavaScript -->
+					<div class="research-box">
+						<div class="researcher-bio">
+							<h2>AI Systems Research</h2>
+							<p>
+								My research focuses on the computer systems foundations of efficient, accessible, and sustainable AI. My work spans GPU communication, distributed computing, novel system abstractions, and cluster architecture. I led the design and operation of AI computing infrastructure supporting research across disciplines.
+							</p>
 						</div>
-						<div class="publications-links">
-                            <a href="#" class="full-publications-link">show more</a>
-                            <a href="publications">All Publications</a>
-                            <a href="https://scholar.google.com/citations?user=pZx1AHkAAAAJ">Google Scholar</a>
-                        </div>
+						<div class="research-bottom">
+							<div class="publications">
+								<div class="publications-head">
+									<h2>Recent Publications</h2>
+								</div>
+								<div class="publication-list">
+									<!-- Publications will be loaded from publications.json via JavaScript -->
+								</div>
+								<div class="publication-entry more-row">
+									<div class="venue">More</div>
+									<div class="title"><a href="publications">All Publications →</a><a href="https://scholar.google.com/citations?user=pZx1AHkAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></div>
+								</div>
+							</div>
+							<div class="research-facts research-review">
+								<h2>Service</h2>
+								<ul>
+									<li>ACM SIGCOMM Program Committee, 2026, 2027</li>
+									<li>IEEE Transactions on Networking, Reviewer</li>
+								</ul>
+								<div class="research-edu">
+									<h2><button type="button" class="edu-toggle" aria-expanded="false">Awards</button></h2>
+									<div class="edu-body">
+										<div class="edu-inner">
+											<ul>
+												<li>HKUST Top Engineering Scholars Award (donated by Jensen Huang)</li>
+												<li>HKUST CSE Best PhD Dissertation Award</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+								<div class="research-edu">
+									<h2><button type="button" class="edu-toggle" aria-expanded="false">Education</button></h2>
+									<div class="edu-body">
+										<div class="edu-inner">
+											<ul>
+												<li>
+													<div class="fact-row"><span>Ph.D. in Computer Science, The Hong Kong University of Science and Technology</span><span class="fact-year">2025</span></div>
+													<ul class="fact-sub">
+														<li>Thesis: <a href="https://researchportal.hkust.edu.hk/en/studentTheses/towards-efficient-and-accessible-systems-for-distributed-machine-/" target="_blank" rel="noopener"><em>Towards Efficient and Accessible Systems for Distributed Machine Learning</em></a></li>
+													</ul>
+												</li>
+												<li>
+													<div class="fact-row"><span>B.S. in Computer Science, Renmin University of China</span><span class="fact-year">2017</span></div>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
 				</grid-cell>
 			</grid-wrapper>
@@ -83,9 +113,16 @@
 							My work seeks the synergy between technology and creativity. I aim to design exceptional user experiences in products that embed advanced technologies, transforming the way people interact with complex systems.
 						</p>
 						<p>
+							The Wall Street Journal featured <a href="https://www.wsj.com/video/the-six-legged-robot-that-wants-to-teach-programming/156A291B-75BE-4EE4-8354-7D59FAAB722D">an exclusive interview with me</a> for creating the world-recognized all-terrain robot HEXA.
 							I was named to the <a href="https://www.entrepreneur.com/business-news/from-30-under-30-to-fraud-the-dark-side-of-early-success/455924">infamous</a> Forbes 30 Under 30 list twice, in <a href="https://www.forbes.com/30-under-30/2022/asia/retail-ecommerce">2022 (Asia)</a> and <a href="https://www.forbeschina.com/lists/1752">2020 (China)</a>.
-                            The Wall Street Journal featured <a href="https://www.wsj.com/video/the-six-legged-robot-that-wants-to-teach-programming/156A291B-75BE-4EE4-8354-7D59FAAB722D">an exclusive interview with me</a> for creating the world-recognized all-terrain robot HEXA.
 						</p>
+						<div class="startups-quote">
+							<p>
+								Write when drunk. <br>
+								Edit when sober. <br>
+								Marketing is the hangover.
+							</p>
+						</div>
 					</div>
 				</grid-cell>
 				<grid-cell>

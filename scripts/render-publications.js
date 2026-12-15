@@ -3,6 +3,9 @@ let allPublications = [];
 let isExpanded = false;
 let collapsedHeight = null;
 let expandedHeight = null;
+const isChinese = (document.documentElement.lang || '').toLowerCase().startsWith('zh');
+const labelMore = isChinese ? '显示更多' : 'show more';
+const labelLess = isChinese ? '收起' : 'show less';
 
 // Render all publications once
 function renderAllPublications() {
@@ -30,6 +33,11 @@ function renderAllPublications() {
 		const link = document.createElement('a');
 		link.href = publication.pdf;
 		link.textContent = publication.title;
+		// Open every real paper link in a new tab ("#" marks a paper with no link yet)
+		if (publication.pdf && publication.pdf !== '#') {
+			link.target = '_blank';
+			link.rel = 'noopener';
+		}
 		
 		title.appendChild(link);
 		entry.appendChild(venue);
@@ -50,17 +58,16 @@ function calculateHeights() {
 	// Calculate expanded height (all publications)
 	expandedHeight = publicationList.scrollHeight;
 	
-	// Calculate collapsed height (first 5 publications fully visible)
+	// Calculate collapsed height: the first 8 publications fully visible, cut cleanly (no fade).
+	// Measured from positions so it holds for one-line (desktop) and two-line (mobile) entries.
 	const entries = publicationList.querySelectorAll('.publication-entry');
-	if (entries.length >= 5) {
-		let height = 0;
-		for (let i = 0; i < 4; i++) {
-			height += entries[i].offsetHeight + 16; // 16px margin between publications
-		}
-        height += entries[4].offsetHeight / 3.0 * 2;
-		collapsedHeight = height;
+	const visibleCount = 8;
+	if (entries.length > visibleCount) {
+		const listTop = publicationList.getBoundingClientRect().top;
+		const last = entries[visibleCount - 1].getBoundingClientRect();
+		collapsedHeight = last.bottom - listTop;
 	} else {
-		// If less than 5 publications, collapsed = expanded
+		// Few publications: collapsed = expanded
 		collapsedHeight = expandedHeight;
 	}
 }
@@ -94,7 +101,7 @@ function togglePublications() {
 			publicationList.removeEventListener('transitionend', handleTransitionEnd);
 			isExpanded = true;
 			if (fullListLink) {
-				fullListLink.textContent = 'show less';
+				fullListLink.textContent = labelLess;
 			}
 		}
 	} else {
@@ -116,7 +123,7 @@ function togglePublications() {
 			publicationList.removeEventListener('transitionend', handleTransitionEnd);
 			isExpanded = false;
 			if (fullListLink) {
-				fullListLink.textContent = 'show more';
+				fullListLink.textContent = labelMore;
 			}
 		}
 	}

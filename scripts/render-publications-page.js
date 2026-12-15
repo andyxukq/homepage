@@ -15,7 +15,8 @@ const authorLinks = {
 	'Xudong Liao': 'https://xudongliao.github.io/',
 	'Hao Wang': 'https://whwh1996.github.io/',
 	'Wenxue Li': 'https://leewxgit.github.io/index.html',
-	'Xinyang Huang': 'https://huangxy-minel.github.io/'
+	'Xinyang Huang': 'https://huangxy-minel.github.io/',
+	'Xinyu Yang': 'https://xinyu-yang.github.io/'
 };
 
 async function renderPublicationsPage() {
@@ -49,8 +50,8 @@ async function renderPublicationsPage() {
 			const link = document.createElement('a');
 			link.href = pub.pdf;
 			link.textContent = pub.title;
-			link.rel = pub.pdf.startsWith('http') ? 'noopener noreferrer' : '';
-			if (pub.pdf.startsWith('http')) link.target = '_blank';
+			link.rel = pub.pdf.startsWith('http') ? 'noopener noreferrer' : 'noopener';
+			if (pub.pdf && pub.pdf !== '#') link.target = '_blank';
 			title.appendChild(link);
 			entry.appendChild(title);
 
