@@ -4,6 +4,14 @@
 	padding-bottom: 1rem;
 }
 
+/* Hero: no frame lines around the block */
+.hero-home .grid-border-lr:before,
+.hero-home .grid-border-lr:after,
+.hero-home .grid-border-tb:before,
+.hero-home .grid-border-tb:after {
+	border-width: 0;
+}
+
 .hero-box {
 	display: flex;
 	align-items: center;
