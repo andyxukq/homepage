@@ -16,14 +16,15 @@
 }
 
 .hero-lines {
-	margin-top: 0.8rem;
-	color: var(--ink-soft);
-	font-size: 1.05rem;
+	margin-top: 0.7rem;
+	color: var(--ink-mute);
+	font-size: 1rem;
+	line-height: 1.7;
 }
 
-.hero-contact {
-	margin-top: 0.6rem;
-	color: var(--ink-mute);
+.hero-lines a,
+.hero-lines a:hover {
+	border-bottom: none;
 }
 
 .hero-photo {
@@ -51,10 +52,8 @@
 	}
 	.hero-lines {
 		margin-top: 0.4rem;
-		font-size: 0.95rem;
-	}
-	.hero-contact {
-		margin-top: 0.4rem;
+		font-size: 0.8rem;
+		line-height: 1.6;
 	}
 }
 
