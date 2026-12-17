@@ -172,6 +172,19 @@
 .publications-page .publication-entry {
 	margin-bottom: 1.5rem;
 }
+.publications-page .hero-links {
+	margin-top: 0.6rem;
+	display: flex;
+	gap: 1.5rem;
+	font-size: 0.9rem;
+}
+.publications-page .hero-links a {
+	border-bottom: 1px dotted var(--ink);
+}
+.publications-page .hero-links a:hover {
+	text-decoration: none;
+	border-bottom: 1px solid var(--ink);
+}
 .publications-page .journal-heading {
 	margin-top: 3rem;
 }
