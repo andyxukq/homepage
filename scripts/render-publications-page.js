@@ -22,9 +22,11 @@ const authorLinks = {
 async function renderPublicationsPage() {
 	const container = document.querySelector('.publication-list');
 	if (!container) return;
-	// Entries marked "journal" go to their own section below the main list
-	const journalContainer = document.querySelector('.journal-list') || container;
-	const journalHeading = document.querySelector('.journal-heading');
+	// Entries marked "journal" or "arxiv" go to their own sections below the main list
+	const groups = {
+		journal: [document.querySelector('.journal-list'), document.querySelector('.journal-heading')],
+		arxiv: [document.querySelector('.arxiv-list'), document.querySelector('.arxiv-heading')]
+	};
 
 	try {
 		const response = await fetch('publications.json');
@@ -68,9 +70,10 @@ async function renderPublicationsPage() {
 			entry.appendChild(authors);
 
 
-			if (pub.journal) {
-				journalContainer.appendChild(entry);
-				if (journalHeading) journalHeading.hidden = false;
+			const [groupList, groupHeading] = groups[pub.journal ? 'journal' : pub.arxiv ? 'arxiv' : ''] || [];
+			if (groupList) {
+				groupList.appendChild(entry);
+				if (groupHeading) groupHeading.hidden = false;
 			} else {
 				container.appendChild(entry);
 			}
@@ -80,7 +83,21 @@ async function renderPublicationsPage() {
 		container.innerHTML = '<p class="publication-entry">Unable to load publications.</p>';
 	}
 
+	numberEntries();
 	processAuthorLinks();
+}
+
+// Number each section on its own, newest entry highest; the number sits at the right end of the venue line
+function numberEntries() {
+	document.querySelectorAll('.publication-list').forEach((list) => {
+		const entries = list.querySelectorAll('.publication-entry .venue');
+		entries.forEach((venue, i) => {
+			const num = document.createElement('span');
+			num.className = 'pub-num';
+			num.textContent = entries.length - i;
+			venue.prepend(num);
+		});
+	});
 }
 
 function processAuthorLinks() {

@@ -94,5 +94,34 @@
 		"title": "Scalable and Efficient Full-Graph GNN Training for Large Graphs",
 		"authors": "Xinchen Wan, Kaiqiang Xu (Co-first Author), Xudong Liao, Yilun Jin, Kai Chen, Xin Jin",
 		"pdf": "/papers/sigmod23-g3-xu-kaiqiang.pdf"
+	},
+	{
+		"venue": "arXiv '26",
+		"venueFull": "arXiv:2612.16196",
+		"title": "BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving",
+		"authors": "Qijing Li, Chiheng Lou, Wencong Lin, Hao Wang, Ying Zhang, Kaiqiang Xu, Kai Chen",
+		"pdf": "https://arxiv.org/abs/2612.16196",
+		"authorLinks": {"Hao Wang": "https://intellisys.haow.us/haowang/"},
+		"homepage": false,
+		"arxiv": true
+	},
+	{
+		"venue": "arXiv '26",
+		"venueFull": "arXiv:2605.03375",
+		"title": "Tutti: Making SSD-Backed KV Cache Practical for Long-Context LLM Serving",
+		"authors": "Shi Qiu, Yifan Hu, Xintao Wang, Wenhao Zhu, Jianqin Yan, Hao Chen, Kaiqiang Xu, Kai Chen, Yiming Zhang",
+		"pdf": "https://arxiv.org/abs/2605.03375",
+		"homepage": false,
+		"arxiv": true
+	},
+	{
+		"venue": "arXiv '26",
+		"venueFull": "arXiv:2603.18897",
+		"title": "Parallelizing Tool Execution and LLM Generation for Low-Latency Agent Serving",
+		"authors": "Yifan Sui, Han Zhao, Rui Ma, Zhiyuan He, Hao Wang, Kaiqiang Xu, Kai Chen, Jianxun Li, Yuqing Yang",
+		"pdf": "https://arxiv.org/abs/2603.18897",
+		"authorLinks": {"Hao Wang": "https://intellisys.haow.us/haowang/"},
+		"homepage": false,
+		"arxiv": true
 	}
 ]

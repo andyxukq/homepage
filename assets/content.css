@@ -175,6 +175,13 @@
 .publications-page .journal-heading {
 	margin-top: 3rem;
 }
+.publications-page .pub-num {
+	float: right;
+	margin-left: 1rem;
+	color: var(--ink-mute);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
 .publications-page .title {
 	margin: 0.1rem 0;
 }
