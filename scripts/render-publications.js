@@ -61,7 +61,7 @@ function calculateHeights() {
 	// Calculate collapsed height: the first 8 publications fully visible, cut cleanly (no fade).
 	// Measured from positions so it holds for one-line (desktop) and two-line (mobile) entries.
 	const entries = publicationList.querySelectorAll('.publication-entry');
-	const visibleCount = 8;
+	const visibleCount = 9;
 	if (entries.length > visibleCount) {
 		const listTop = publicationList.getBoundingClientRect().top;
 		const last = entries[visibleCount - 1].getBoundingClientRect();

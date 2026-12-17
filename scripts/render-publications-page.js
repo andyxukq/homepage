@@ -15,7 +15,8 @@ const authorLinks = {
 	'Wenxue Li': 'https://leewxgit.github.io/index.html',
 	'Xinyang Huang': 'https://huangxy-minel.github.io/',
 	'Xinyu Yang': 'https://xinyu-yang.github.io/',
-	'Yifan Sui': 'https://wisley1998.github.io/'
+	'Yifan Sui': 'https://wisley1998.github.io/',
+	'Junyan Cheng': 'https://junyan.ch/'
 };
 
 async function renderPublicationsPage() {
