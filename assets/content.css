@@ -172,6 +172,9 @@
 .publications-page .publication-entry {
 	margin-bottom: 1.5rem;
 }
+.publications-page .journal-heading {
+	margin-top: 3rem;
+}
 .publications-page .title {
 	margin: 0.1rem 0;
 }

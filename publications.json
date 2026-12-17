@@ -22,6 +22,15 @@
 		"authorLinks": {"Hao Wang": "https://intellisys.haow.us/haowang/"}
 	},
 	{
+		"venue": "ToN '26",
+		"venueFull": "IEEE Transactions on Networking",
+		"title": "Carbon-Aware Resource Scheduling for Machine Learning Workloads in Datacenters",
+		"authors": "Kaiqiang Xu, Decang Sun, Han Tian, Junxue Zhang, Mengyu Ma, Kai Chen",
+		"pdf": "#",
+		"homepage": false,
+		"journal": true
+	},
+	{
 		"venue": "SoCC '26",
 		"venueFull": "ACM Symposium on Cloud Computing",
 		"title": "FCP: Fast User-space RDMA Control Plane Setup for Elastic Computing",

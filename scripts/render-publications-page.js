@@ -22,6 +22,9 @@ const authorLinks = {
 async function renderPublicationsPage() {
 	const container = document.querySelector('.publication-list');
 	if (!container) return;
+	// Entries marked "journal" go to their own section below the main list
+	const journalContainer = document.querySelector('.journal-list') || container;
+	const journalHeading = document.querySelector('.journal-heading');
 
 	try {
 		const response = await fetch('publications.json');
@@ -65,7 +68,12 @@ async function renderPublicationsPage() {
 			entry.appendChild(authors);
 
 
-			container.appendChild(entry);
+			if (pub.journal) {
+				journalContainer.appendChild(entry);
+				if (journalHeading) journalHeading.hidden = false;
+			} else {
+				container.appendChild(entry);
+			}
 		});
 	} catch (err) {
 		console.error('Error loading publications:', err);
