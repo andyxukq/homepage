@@ -4,7 +4,7 @@
 		"venueFull": "International Conference on Learning Representations",
 		"title": "LMSysDojo: Building Scalable Analytical Agents for Optimizing Complex LLM Serving Systems",
 		"authors": "Junyan Cheng, Xingqi Cui, Kaiqiang Xu, Chun-Liang Li, Tomas Pfister, Jinsung Yoon, Rui Meng",
-		"pdf": "https://openreview.net/forum?id=QXGwEoZbbM"
+		"pdf": "#"
 	},
 	{
 		"venue": "NSDI '27",
