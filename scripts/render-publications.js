@@ -32,14 +32,14 @@ function renderAllPublications() {
 		
 		const link = document.createElement('a');
 		link.href = publication.pdf;
-		// Keep the last three words together, so a wrapped title never
-		// leaves one or two words alone on its second line
+		// Keep the last two words together, so a wrapped title never
+		// leaves a single word alone on its second line
 		const words = publication.title.split(' ');
-		if (words.length > 5) {
+		if (words.length > 4) {
 			const tail = document.createElement('span');
 			tail.style.whiteSpace = 'nowrap';
-			tail.textContent = words.slice(-3).join(' ');
-			link.append(words.slice(0, -3).join(' ') + ' ', tail);
+			tail.textContent = words.slice(-2).join(' ');
+			link.append(words.slice(0, -2).join(' ') + ' ', tail);
 		} else {
 			link.textContent = publication.title;
 		}
@@ -147,17 +147,11 @@ async function loadPublications() {
 			throw new Error('Failed to load publications');
 		}
 		// Entries marked "homepage": false appear only on the publications page
-		allPublications = (await response.json()).filter(pub => pub.homepage !== false);
+		// The homepage shows the first 9 of them; the rest are on the publications page
+		allPublications = (await response.json()).filter(pub => pub.homepage !== false).slice(0, 9);
 		
 		// Render all publications once
 		renderAllPublications();
-		
-		// Set initial collapsed state with fade
-		const publicationList = document.querySelector('.publication-list');
-		if (publicationList && collapsedHeight) {
-			publicationList.classList.add('has-fade');
-			publicationList.style.maxHeight = collapsedHeight + 'px';
-		}
 		
 		// Set up click handler for full publications link
 		const fullListLink = document.querySelector('.full-publications-link');
