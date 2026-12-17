@@ -32,7 +32,17 @@ function renderAllPublications() {
 		
 		const link = document.createElement('a');
 		link.href = publication.pdf;
-		link.textContent = publication.title;
+		// Keep the last three words together, so a wrapped title never
+		// leaves one or two words alone on its second line
+		const words = publication.title.split(' ');
+		if (words.length > 5) {
+			const tail = document.createElement('span');
+			tail.style.whiteSpace = 'nowrap';
+			tail.textContent = words.slice(-3).join(' ');
+			link.append(words.slice(0, -3).join(' ') + ' ', tail);
+		} else {
+			link.textContent = publication.title;
+		}
 		// Open every real paper link in a new tab ("#" marks a paper with no link yet)
 		if (publication.pdf && publication.pdf !== '#') {
 			link.target = '_blank';
